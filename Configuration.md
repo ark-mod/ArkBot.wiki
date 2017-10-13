@@ -50,8 +50,8 @@ https://github.com/tsebring/ArkBot/blob/master/ArkBot/Config.cs.
 | `botToken` | Discord bot authentication token from https://discordapp.com/developers. |
 | `steamOpenIdRelyingServiceListenPrefix` | Http listen prefix for Steam OpenID Relying Party web service (requires a port that is open to external connections). |
 | `steamOpenIdRedirectUri` | Publicly accessible URL for incoming Steam OpenID Relying Party web service connections (requires a port that is open to external connections). |
-| `googleApiKey` | Google API key used for URL-shortening services. |
-| `steamApiKey` | Steam API key used for fetching user information. |
+| `googleApiKey` | Google API key used for URL-shortening services. From https://console.developers.google.com/. |
+| `steamApiKey` | Steam API key used for fetching user information. From http://steamcommunity.com/dev/. |
 | `adminRoleName` | The name of the admin role in Discord. |
 | `developerRoleName` | The name of the developer role in Discord. |
 | `memberRoleName` | The name of the member role in Discord. |
@@ -126,7 +126,7 @@ Each cluster instance is configured in a separate element under `clusters`.
 | Key | Description |
 |---|---|
 | `key`| Unique key/name for this cluster instance. |
-| `savePath`| The directory path where cluster save data is stored. |
+| `savePath`| Absolute path of the directory where cluster-files are stored. Cluster-files are extracted as part of the server update process triggered by savegame-file (.ark) watchers. |
 
 ## Default configuration
 ```json
