@@ -1,0 +1,322 @@
+## Contents
+
+[Step 1: Download](#step-1-download)
+
+[Step 2: Install](#step-2-install)
+
+[Step 3: Configuration](#step-3-configuration)
+
+* [Minimal configuration](#minimal-configuration)
+* [PVE](#pve)
+* [PVP](#pvp)
+
+[Step 4: Port Forwarding](#step-4-port-forwarding)
+
+## Step 1: Download
+### Stable
+
+https://github.com/tsebring/ArkBot/releases
+
+### Pre-release built from latest sources
+Open as zip-archive or change extension to .zip, binaries are located under tools/.
+
+https://www.myget.org/F/tsebring/api/v2/package/ArkDiscordBot
+
+## Step 2: Install
+
+* Download the latest pre-built binaries (see above).
+* Copy defaultconfig.json and name it config.json.
+* Open config.json in a text editor and go through each setting and change according to your environment (see below).
+
+## Step 3: Configuration
+
+All configuration settings are documented in [Configuration](https://github.com/tsebring/ArkBot/wiki/Configuration). Reading this through is a good idea - it will let you know what different settings do and what can be changed.
+
+### Minimal configuration
+
+Use one of the `PVE` or `PVP` configurations as a template. In the template you picked change the settings outlined below:
+
+| Key | Description |
+|---|---|
+| `tempFileOutputDirPath` | Set to an existing directory path where temporary files can be stored. |
+| `botToken` | Get a Discord bot authentication token from https://discordapp.com/developers. |
+| `steamOpenIdRedirectUri` | Add your public ip or domain. |
+| `googleApiKey` | Get a Google API key from https://console.developers.google.com/. |
+| `steamApiKey` | Get a Steam API key from http://steamcommunity.com/dev/. |
+| `powershellFilePath` | Verify the provided path is valid. Install PowerShell if not already installed. |
+| `ssl` | Enabling SSL (HTTPS) is important to protect users against [session hijacking](https://en.wikipedia.org/wiki/Session_hijacking). It is recommended to keep it disabled while getting ARK Bot up and running and to enable it later. |
+| `arkMultipliers` | In this section edit all values to match your ARK server settings. |
+| `servers` | In this section edit all values to match your ARK server environment. Add or remove additional server instance configurations if necessary. |
+| `clusters` | In this section edit all values to match your ARK server environment. Add or remove additional cluster configurations if necessary. |
+
+### PVE
+
+```json
+{
+  "botId": "arkbot",
+  "botName": "ARKBot",
+  "botNamespace": "http://www.arkbot.com/",
+  "botUrl": "",
+  "appUrl": "",
+  "enabledChannels": [ "bot-commands" ],
+  "infoTopicChannel": "bot-commands",
+  "announcementChannel":  "bot-notifications",
+  "tempFileOutputDirPath": "C:\\ArkBot\\temp",
+  "botToken": "<discord bot token>",
+  "steamOpenIdRelyingServiceListenPrefix": "http://+:60002/openid/",
+  "steamOpenIdRedirectUri": "http://<your public ip or domain>:60002/openid/",
+  "googleApiKey": "<google api key>",
+  "steamApiKey": "<steam webapi key>",
+  "adminRoleName": "admin",
+  "developerRoleName": "developer",
+  "memberRoleName": "ark",
+  "userRoles": {
+    "admin": [ ]
+  },
+  "accessControl": {
+  	"pages": {
+		  "home": [ "guest" ],
+		  "server": [ "guest" ],
+		  "player": [ "guest" ],
+		  "admin-server": [ "admin" ]
+  	},
+  	"home": {
+  		"myprofile": [ "user" ],
+		  "serverlist": [ "guest" ],
+		  "serverdetails": [ "guest" ],
+		  "online": [ "guest" ],
+		  "externalresources": [ "guest" ]
+  	},
+  	"server": {
+	  	"players": [ "guest" ],
+	  	"tribes": [ "guest" ]
+  	},
+  	"player": {
+		  "profile": [ "guest" ],
+		  "profile-detailed": [ "self", "admin" ],
+		  "creatures": [ "guest" ],
+		  "creatures-basestats": [ "self", "admin" ],
+		  "creatures-cloud": [ "guest" ],
+		  "breeding": [ "self", "admin" ],
+		  "crops": [ "self", "admin" ],
+		  "generators": [ "self", "admin" ],
+		  "kibbles-eggs": [ "self", "admin" ],
+		  "tribelog": [ "self", "admin" ]
+  	},
+  	"admin-server": {
+	  	"players": [ "admin" ],
+	  	"tribes": [ "admin" ],
+	  	"structures": [ "admin" ],
+	  	"structures-rcon": [ "admin" ]
+  	}
+  },
+  "disableDeveloperFetchSaveData": false,
+  "backupsEnabled": false,
+  "backupsDirectoryPath": "C:\\ARK Servers\\Backups",
+  "discordBotEnabled": true,
+  "webApiListenPrefix": "http://+:60001/",
+  "webAppListenPrefix": "http://+:80/",
+  "webAppRedirectListenPrefix": [
+    "http://+:443/"
+  ],
+  "powershellFilePath": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+  "useCompatibilityChangeWatcher": true,
+  "ssl": {
+    "enabled":  false,
+    "challengeListenPrefix": "http://+:80/",
+    "name": "ark-bot-ssl",
+    "password": "secret123",
+    "email": "youremail@yourdomain.com",
+    "domains": [
+      "app.yourdomain.com"
+    ],
+    "ports": [ 80, 60001 ],
+    "useCompatibilityNonSNIBindings":  true
+  },
+  "arkMultipliers": {
+    "eggHatchSpeedMultiplier": 1.0,
+    "babyMatureSpeedMultiplier": 1.0,
+    "cuddleIntervalMultiplier": 1.0
+  },
+  "savegameExtractionMaxDegreeOfParallelism":  null,
+  "servers": [
+    {
+      "key": "server1",
+      "cluster": "cluster1",
+      "saveFilePath": "C:\\ARK Servers\\server1\\ShooterGame\\Saved\\SavedArks\\TheIsland.ark",
+      "displayAddress": "myarkserver.domain.com:27015",
+      "ip": "127.0.0.1",
+      "port": 27015,
+      "rconPort": 27020,
+      "rconPassword":  "password",
+      "serverExecutablePath": "C:\\ARK Servers\\server1\\ShooterGame\\Binaries\\Win64\\ShooterGameServer.exe",
+      "serverExecutableArguments":  "TheIsland?listen?Port=7777?QueryPort=27015?RCONPort=27020?RCONEnabled=True?SessionName=Server1?ServerPassword=?ServerAdminPassword=password?SpectatorPassword=password?MaxPlayers=5 -culture=en -nosteamclient -clusterid=cluster1 -ClusterDirOverride=\"C:\\ARK Servers\\cluster1\" -serverkey=server1",
+      "steamCmdExecutablePath": "C:\\SteamCmd\\steamcmd.exe",
+      "serverInstallDirPath": "C:\\ARK Servers\\server1",
+      "usePowershellOutputRedirect": false,
+      "disableChatNotificationOnGlobalCountdown": false
+    },
+    {
+      "key": "server2",
+      "cluster" :  "cluster1",
+      "saveFilePath": "C:\\ARK Servers\\server2\\ShooterGame\\Saved\\SavedArks\\TheIsland.ark",
+      "displayAddress": "myarkserver.domain.com:27016",
+      "ip": "127.0.0.1",
+      "port": 27016,
+      "rconPort": 27021,
+      "rconPassword":  "password",
+      "serverExecutablePath": "C:\\ARK Servers\\server2\\ShooterGame\\Binaries\\Win64\\ShooterGameServer.exe",
+      "serverExecutableArguments":  "TheIsland?listen?Port=7779?QueryPort=27016?RCONPort=27021?RCONEnabled=True?SessionName=Server2?ServerPassword=?ServerAdminPassword=password?SpectatorPassword=password?MaxPlayers=5 -culture=en -nosteamclient -clusterid=cluster1 -ClusterDirOverride=\"C:\\ARK Servers\\cluster1\" -serverkey=server2",
+      "steamCmdExecutablePath": "C:\\SteamCmd\\steamcmd.exe",
+      "serverInstallDirPath": "C:\\ARK Servers\\server2",
+      "usePowershellOutputRedirect": false,
+      "disableChatNotificationOnGlobalCountdown": false
+    }
+  ],
+  "clusters": [
+    {
+      "key": "cluster1",
+      "savePath": "C:\\ARK Servers\\cluster1"
+    }
+  ]
+}
+```
+
+### PVP
+
+```json
+{
+  "botId": "arkbot",
+  "botName": "ARKBot",
+  "botNamespace": "http://www.arkbot.com/",
+  "botUrl": "",
+  "appUrl": "",
+  "enabledChannels": [ "bot-commands" ],
+  "infoTopicChannel": "bot-commands",
+  "announcementChannel":  "bot-notifications",
+  "tempFileOutputDirPath": "C:\\ArkBot\\temp",
+  "botToken": "<discord bot token>",
+  "steamOpenIdRelyingServiceListenPrefix": "http://+:60002/openid/",
+  "steamOpenIdRedirectUri": "http://<your public ip or domain>:60002/openid/",
+  "googleApiKey": "<google api key>",
+  "steamApiKey": "<steam webapi key>",
+  "adminRoleName": "admin",
+  "developerRoleName": "developer",
+  "memberRoleName": "ark",
+  "userRoles": {
+    "admin": [ ]
+  },
+  "accessControl": {
+  	"pages": {
+		  "home": [ "guest" ],
+		  "server": [ "admin" ],
+		  "player": [ "self", "admin" ],
+		  "admin-server": [ "admin" ]
+  	},
+  	"home": {
+  		"myprofile": [ "user" ],
+		  "serverlist": [ "guest" ],
+		  "serverdetails": [ "guest" ],
+		  "online": [ "disabled", "admin" ],
+		  "externalresources": [ "guest" ]
+  	},
+  	"server": {
+	  	"players": [ "admin" ],
+	  	"tribes": [ "admin" ]
+  	},
+  	"player": {
+		  "profile": [ "self", "admin" ],
+		  "profile-detailed": [ "self", "admin" ],
+		  "creatures": [ "self", "admin" ],
+		  "creatures-basestats": [ "self", "admin" ],
+		  "creatures-cloud": [ "self", "admin" ],
+		  "breeding": [ "self", "admin" ],
+		  "crops": [ "self", "admin" ],
+		  "generators": [ "self", "admin" ],
+		  "kibbles-eggs": [ "self", "admin" ],
+		  "tribelog": [ "self", "admin" ]
+  	},
+  	"admin-server": {
+	  	"players": [ "admin" ],
+	  	"tribes": [ "admin" ],
+	  	"structures": [ "admin" ],
+	  	"structures-rcon": [ "admin" ]
+  	}
+  },
+  "disableDeveloperFetchSaveData": false,
+  "backupsEnabled": false,
+  "backupsDirectoryPath": "C:\\ARK Servers\\Backups",
+  "discordBotEnabled": true,
+  "webApiListenPrefix": "http://+:60001/",
+  "webAppListenPrefix": "http://+:80/",
+  "webAppRedirectListenPrefix": [
+    "http://+:443/"
+  ],
+  "powershellFilePath": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+  "useCompatibilityChangeWatcher": true,
+  "ssl": {
+    "enabled":  false,
+    "challengeListenPrefix": "http://+:80/",
+    "name": "ark-bot-ssl",
+    "password": "secret123",
+    "email": "youremail@yourdomain.com",
+    "domains": [
+      "app.yourdomain.com"
+    ],
+    "ports": [ 80, 60001 ],
+    "useCompatibilityNonSNIBindings":  true
+  },
+  "arkMultipliers": {
+    "eggHatchSpeedMultiplier": 1.0,
+    "babyMatureSpeedMultiplier": 1.0,
+    "cuddleIntervalMultiplier": 1.0
+  },
+  "savegameExtractionMaxDegreeOfParallelism":  null,
+  "servers": [
+    {
+      "key": "server1",
+      "cluster": "cluster1",
+      "saveFilePath": "C:\\ARK Servers\\server1\\ShooterGame\\Saved\\SavedArks\\TheIsland.ark",
+      "displayAddress": "myarkserver.domain.com:27015",
+      "ip": "127.0.0.1",
+      "port": 27015,
+      "rconPort": 27020,
+      "rconPassword":  "password",
+      "serverExecutablePath": "C:\\ARK Servers\\server1\\ShooterGame\\Binaries\\Win64\\ShooterGameServer.exe",
+      "serverExecutableArguments":  "TheIsland?listen?Port=7777?QueryPort=27015?RCONPort=27020?RCONEnabled=True?SessionName=Server1?ServerPassword=?ServerAdminPassword=password?SpectatorPassword=password?MaxPlayers=5 -culture=en -nosteamclient -clusterid=cluster1 -ClusterDirOverride=\"C:\\ARK Servers\\cluster1\" -serverkey=server1",
+      "steamCmdExecutablePath": "C:\\SteamCmd\\steamcmd.exe",
+      "serverInstallDirPath": "C:\\ARK Servers\\server1",
+      "usePowershellOutputRedirect": false,
+      "disableChatNotificationOnGlobalCountdown": false
+    },
+    {
+      "key": "server2",
+      "cluster" :  "cluster1",
+      "saveFilePath": "C:\\ARK Servers\\server2\\ShooterGame\\Saved\\SavedArks\\TheIsland.ark",
+      "displayAddress": "myarkserver.domain.com:27016",
+      "ip": "127.0.0.1",
+      "port": 27016,
+      "rconPort": 27021,
+      "rconPassword":  "password",
+      "serverExecutablePath": "C:\\ARK Servers\\server2\\ShooterGame\\Binaries\\Win64\\ShooterGameServer.exe",
+      "serverExecutableArguments":  "TheIsland?listen?Port=7779?QueryPort=27016?RCONPort=27021?RCONEnabled=True?SessionName=Server2?ServerPassword=?ServerAdminPassword=password?SpectatorPassword=password?MaxPlayers=5 -culture=en -nosteamclient -clusterid=cluster1 -ClusterDirOverride=\"C:\\ARK Servers\\cluster1\" -serverkey=server2",
+      "steamCmdExecutablePath": "C:\\SteamCmd\\steamcmd.exe",
+      "serverInstallDirPath": "C:\\ARK Servers\\server2",
+      "usePowershellOutputRedirect": false,
+      "disableChatNotificationOnGlobalCountdown": false
+    }
+  ],
+  "clusters": [
+    {
+      "key": "cluster1",
+      "savePath": "C:\\ARK Servers\\cluster1"
+    }
+  ]
+}
+```
+
+## Step 4: Port Forwarding
+
+To access services remotely port forwarding has to be configured in your router and/or other firewalls.
+
+For more information, see [Port Forwarding](https://github.com/tsebring/ArkBot/wiki/Port-Forwarding).
