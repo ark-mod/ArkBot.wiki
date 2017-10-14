@@ -9,6 +9,7 @@
 * [Root](#root)
 * [User roles settings](#user-roles-settings)
 * [Access control settings](#access-control-settings)
+* [SSL settings](#ssl-settings)
 * [ARK multiplier settings](#ark-multiplier-settings)
 * [Server instance settings](#server-instance-settings)
 * [Cluster instance settings](#cluster-instance-settings)
@@ -87,6 +88,21 @@ Example
 ### Access control settings
 
 Access control is configured under `accessControl`. There is a predefined set of pages/features to grant access to. Each page/feature contains a list of roles that have access to that particular resource.
+
+### SSL settings
+
+SSL is configured under `ssl`. Enabling SSL (HTTPS) is important to protect users against session hijacking. With SSL enabled the bot will attempt to issue a free SSL-certificate using [Lets Encrypt](https://letsencrypt.org/). Once the SSL-certificate has been issued, it is valid for 90 days, after which it must be renewed.
+
+| Key | Description |
+|---|---|
+| `enabled`| Toggle ssl. |
+| `challengeListenPrefix`| Http listen prefix for ssl challenge request (external port must be 80). |
+| `name`| Friendly name of the certificate. |
+| `password`| Private password. |
+| `email`| Registration contact email. |
+| `domains`| Domain name(s) to issue the certificate for. |
+| `ports`| Ports to bind the ssl certificate to. |
+| `useCompatibilityNonSNIBindings`| Use non SNI SSL bindings for previous Windows OS (before Windows 8/2012). |
 
 ### ARK multiplier settings
 
