@@ -190,6 +190,7 @@ Each cluster instance is configured in a separate element under `clusters`.
 		  "profile-detailed": [ "self", "admin" ],
 		  "creatures": [ "guest" ],
 		  "creatures-basestats": [ "self", "admin" ],
+		  "creatures-ids": [ "admin" ],
 		  "creatures-cloud": [ "guest" ],
 		  "breeding": [ "self", "admin" ],
 		  "crops": [ "self", "admin" ],
