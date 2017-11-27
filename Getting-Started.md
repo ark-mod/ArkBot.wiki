@@ -95,10 +95,10 @@ Use one of the `PVE` or `PVP` configurations as a template. In the template you 
   	"server": {
 	  	"players": [ "guest" ],
 	  	"tribes": [ "guest" ],
-	  	"wildcreatures": [ "guest" ],
-	  	"wildcreatures-basestats": [ "guest" ],
-	  	"wildcreatures-ids": [ "guest" ],
-	  	"wildcreatures-statistics": [ "guest" ]
+	  	"wildcreatures": [ "admin" ],
+	  	"wildcreatures-basestats": [ "admin" ],
+	  	"wildcreatures-ids": [ "admin" ],
+	  	"wildcreatures-statistics": [ "admin" ]
   	},
   	"player": {
 		  "profile": [ "guest" ],
