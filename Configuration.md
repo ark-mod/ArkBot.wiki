@@ -184,10 +184,10 @@ Each cluster instance is configured in a separate element under `clusters`.
   	"server": {
 	  	"players": [ "guest" ],
 	  	"tribes": [ "guest" ],
-	  	"wildcreatures": [ "guest" ],
-	  	"wildcreatures-basestats": [ "guest" ],
-	  	"wildcreatures-ids": [ "guest" ],
-	  	"wildcreatures-statistics": [ "guest" ]
+	  	"wildcreatures": [ "admin" ],
+	  	"wildcreatures-basestats": [ "admin" ],
+	  	"wildcreatures-ids": [ "admin" ],
+	  	"wildcreatures-statistics": [ "admin" ]
   	},
   	"player": {
 		  "profile": [ "guest" ],
