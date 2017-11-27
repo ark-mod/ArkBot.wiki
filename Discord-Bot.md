@@ -13,7 +13,7 @@
 
 [Cloud commands](#cloud-commands)
 
-* [Manage servers](#manage-servers)
+
 
 ## Discord Bot
 
@@ -98,13 +98,10 @@ To get a list of available commands type !commands in private message to the Dis
 
 | Command | Description |
 |---|---|
-| !cloud `clusterKey` command | Creates a backup of the current cloud save for the given steamid. |
-| !cloud `clusterKey` command |  |
-| !cloud `clusterKey` command |  |
-| !cloud `clusterKey` command |  |
-| !cloud `clusterKey` command |  |
-| !cloud `clusterKey` command |  |
-| !cloud `clusterKey` command |  |
-| !cloud `clusterKey` command |  |
-| !cloud `clusterKey` command |  |
-| !cloud `clusterKey` command |  |
+| !cloud `clusterKey` backup `steamid` | Creates a backup of the current cloud save for the given steamid. |
+| !cloud `clusterKey` list `steamid` [skip `number`] | List cloud save backups available for the given steamid. |
+| !cloud `clusterKey` details `steamid` `backuphash` | View detailed information for a given cloud save backup. |
+| !cloud `clusterKey` restore `steamid` `backuphash` `cloudsavehash` | Restore a given cloud save backup. |
+| !cloud `clusterKey` delete `steamid` | Delete the current cloud save for the given steamid. |
+| !cloud `clusterKey` stash `steamid` `tag` | Stash a players cloud save using the the given tag. |
+| !cloud `clusterKey` pop `steamid` `tag` | Restore a stashed cloud save with the given tag for a player. |
