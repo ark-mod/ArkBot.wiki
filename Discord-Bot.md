@@ -9,6 +9,11 @@
 * [Manage servers](#manage-servers)
 * [Coundown events](#coundown-events)
 * [RCON commands](#rcon-commands)
+* [Backups](#backups)
+
+[Cloud commands](#cloud-commands)
+
+* [Manage servers](#manage-servers)
 
 ## Discord Bot
 
@@ -82,3 +87,24 @@ To get a list of available commands type !commands in private message to the Dis
 | !admin `serverKey` GetSteamIDForPlayerID `player id` | Get steamid from give player id |
 | !admin `serverKey` GetTribeIdPlayerList `tribe id` | Get a list of players in a tribe |
 | !admin `serverKey` SetTimeOfDay hh:mm:ss | Sets the game world's time of day to the specified time |
+
+### Backups
+
+| Command | Description |
+|---|---|
+| !admin `serverKey` backups | List backups for the server. |
+
+## Cloud commands
+
+| Command | Description |
+|---|---|
+| !cloud `clusterKey` command | Creates a backup of the current cloud save for the given steamid. |
+| !cloud `clusterKey` command |  |
+| !cloud `clusterKey` command |  |
+| !cloud `clusterKey` command |  |
+| !cloud `clusterKey` command |  |
+| !cloud `clusterKey` command |  |
+| !cloud `clusterKey` command |  |
+| !cloud `clusterKey` command |  |
+| !cloud `clusterKey` command |  |
+| !cloud `clusterKey` command |  |
