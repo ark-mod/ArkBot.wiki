@@ -22,6 +22,7 @@ The setting `webApiListenPrefix` configures the base path for the web API.
 | /api/adminserver/`serverKey` | Player and tribe listing with additional creature and structure counts from each configured server instance. |
 |/api/structures/`serverKey` | Clustered structure data used to show the location of tribes/structures in the ARK.<br /><br />With [ARK-Server-Beyond-API](https://github.com/tsebring/ARK-Server-Beyond-API) and [ImprovedCommands](https://github.com/tsebring/ImprovedCommands) administrators may remotely destroy and clean-up old structures and tamed creatures in the ARK. |
 |/api/servers | User-, access control- and server status information including active players and statistics for each configured server instance. |
+|/api/wildcreatures/`serverKey` | Wild creatures and wild creature statistics. |
 | /api/administer/`...` | Rcon and other commands exposed through the web app. |
 |/api/authentication/`...` | Authenticate players using Steam |
 | /signalr/ (hub name `ServerUpdateHub`) | Server update notifications using SignalR. |
