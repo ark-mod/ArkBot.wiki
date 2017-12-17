@@ -2,6 +2,8 @@
 
 [General](#general)
 
+* [Are non-local servers supported?](#are-non-local-servers-supported)
+* [Are modded servers supported?](#are-modded-servers-supported)
 * [Do I need a web server?](#do-i-need-a-web-server)
 * [Can I reload the config without restarting the application?](#can-i-reload-the-config-without-restarting-the-application)
 
@@ -15,6 +17,16 @@
 * [Who can issue admin/RCON commands?](#who-can-issue-adminrcon-commands)
 
 ## General
+
+#### Are non-local servers supported?
+
+Some features may work, some will definitely not work.
+
+If you are able to sync savegames locally then the web-app should work. Rcon-commands should work. Server management commands however only work for server processes hosted locally on the same pc.
+
+#### Are modded servers supported?
+
+Many mods will work just fine. Mods that override blueprints for status/inventories/components/etc. could potentially interfere with savegame extraction. Such mods are not supported. 
 
 #### Do I need a web server?
 
