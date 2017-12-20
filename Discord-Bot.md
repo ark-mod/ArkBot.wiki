@@ -73,8 +73,6 @@ To get a list of available commands type !commands in private message to the Dis
 | !admin `serverKey` BanPlayer `steamid` | Ban a player |
 | !admin `serverKey` UnbanPlayer `steamid` | Unban a player |
 | !admin `serverKey` KillPlayer `player id` | Kill a player |
-| !admin `serverKey` SetVotingAllowed `steamid` true/false | Set voting allowed/disallowed for a player |
-| !admin `serverKey` EnableVoting true/false | Enable voting system |
 | !admin `serverKey` DoExit | Shutdown server |
 | !admin `serverKey` Broadcast `message` | Broadcast a message to all players on the server |
 | !admin `serverKey` ListPlayers | List all connected players and their SteamIDs |
