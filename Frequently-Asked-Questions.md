@@ -50,4 +50,4 @@ The player list is fetched from Steam APIs. The Steam Client will show the same 
 
 #### Who can issue admin/RCON commands?
 
-Discord users on the same server as the bot who are in the roles configured in `adminRoleName` or `developerRoleName`.
+Discord users on the same server as the bot who are in the roles configured in `discord`.`accessControl`.
