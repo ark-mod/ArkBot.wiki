@@ -7,6 +7,7 @@
 [Configuration](#configuration)
 
 * [Root](#root)
+* [Discord](#discord)
 * [User roles settings](#user-roles-settings)
 * [Access control settings](#access-control-settings)
 * [SSL settings](#ssl-settings)
@@ -53,9 +54,8 @@ https://github.com/tsebring/ArkBot/blob/master/ArkBot/Config.cs.
 | `steamOpenIdRedirectUri` | Publicly accessible URL for incoming Steam OpenID Relying Party web service connections (requires a port that is open to external connections). |
 | `googleApiKey` | Google API key used for URL-shortening services. From https://console.developers.google.com/. |
 | `steamApiKey` | Steam API key used for fetching user information. From http://steamcommunity.com/dev/. |
-| `adminRoleName` | The name of the admin role in Discord. |
-| `developerRoleName` | The name of the developer role in Discord. |
 | `memberRoleName` | The name of the member role in Discord. |
+| `discord` | Discord bot settings. |
 | `userRoles` | Explicit steam user role assignment. |
 | `accessControl` | Per-feature role-based access control configuration. |
 | `disableDeveloperFetchSaveData` | Diable users in "developer"-role fetching JSON or save file data. |
@@ -72,6 +72,14 @@ https://github.com/tsebring/ArkBot/blob/master/ArkBot/Config.cs.
 | `savegameExtractionMaxDegreeOfParallelism` | Max degree of parallelism to use for savegame extraction. Change only if experiencing out of memory exceptions. |
 | `servers` | Server instance configurations. |
 | `clusters` | Cluster instance configurations. |
+
+### Discord
+
+Discord is configured under `discord`.
+
+| Key | Description |
+|---|---|
+| `accessControl` | Per-feature role-based access control configuration. |
 
 ### User roles settings
 
@@ -161,9 +169,28 @@ Each cluster instance is configured in a separate element under `clusters`.
   "steamOpenIdRedirectUri": "http://<your public ip or domain>:60002/openid/",
   "googleApiKey": "<google api key>",
   "steamApiKey": "<steam webapi key>",
-  "adminRoleName": "admin",
-  "developerRoleName": "developer",
   "memberRoleName": "ark",
+  "discord": {
+    "accessControl": {
+      "channels": {
+        "public": [ "@everyone", "admin", "developer" ],
+        "private": [ "@everyone", "admin", "developer" ]
+      },
+      "commands": {
+        "admin": [ "admin", "developer" ],
+        "cloud": [ "admin", "developer" ],
+        "rcon": [ "admin", "developer" ],
+        "debug": [ "developer" ],
+        "commands": [ "@everyone" ],
+        "version": [ "@everyone" ],
+        "servers": [ "@everyone" ],
+        "linksteam": [ "@everyone" ],
+        "unlinksteam": [ "@everyone" ],
+        "whoami": [ "@everyone" ],
+        "disabled": [ "@everyone" ]
+      }
+    }
+  },
   "userRoles": {
     "admin": [ ]
   },
