@@ -12,7 +12,9 @@
 
 [Step 4: Port Forwarding](#step-4-port-forwarding)
 
-[Step 5: HTTPS (SSL)](#step-5-https-ssl)
+[Step 5: Discord Bot](#step-5-discord-bot)
+
+[Step 6: HTTPS (SSL)](#step-5-https-ssl)
 
 * [Minimal configuration](#minimal-configuration-1)
 * [SSL template](#ssl-template)
@@ -374,7 +376,22 @@ To access services remotely port forwarding has to be configured in your router 
 
 For more information, see [Port Forwarding](https://github.com/tsebring/ArkBot/wiki/Port-Forwarding).
 
-## Step 5: HTTPS (SSL)
+## Step 5: Discord Bot
+
+Getting your Discord bot up and running is easy.
+
+* Register and create your Discord application on https://discordapp.com/developers.
+* Create a bot user for your newly created application by clicking "Create a bot user".
+* Copy **App Bot User Token** to the `botToken` setting in your config.
+* To join the bot to your server you have to replace `YOUR_CLIENT_ID_HERE` in the link below with the **Client ID** from your Discord application and open the link in your browser.
+
+```
+https://discordapp.com/oauth2/authorize?&client_id=YOUR_CLIENT_ID_HERE&scope=bot&permissions=0
+```
+
+Step-by-step instructions with screenshots can be found using Google [Discord adding your bot to your server](https://www.google.com/search?q=discord+adding+your+bot+to+your+server).
+
+## Step 6: HTTPS (SSL)
 
 Enabling SSL (HTTPS) is important to protect users against [session hijacking](https://en.wikipedia.org/wiki/Session_hijacking). With SSL enabled the bot will attempt to issue a free SSL-certificate using [Lets Encrypt](https://letsencrypt.org/). Once the SSL-certificate has been issued, it is valid for 90 days, after which it must be renewed.
 
