@@ -14,7 +14,7 @@
 
 [Step 5: Discord Bot](#step-5-discord-bot)
 
-[Step 6: HTTPS (SSL)](#step-5-https-ssl)
+[Step 6: HTTPS (SSL)](#step-6-https-ssl)
 
 * [Minimal configuration](#minimal-configuration-1)
 * [SSL template](#ssl-template)
@@ -416,6 +416,7 @@ The bot requires [netsh](https://technet.microsoft.com/en-us/library/bb490939.as
 ### SSL template
 ```json
   "webAppListenPrefix": "https://+:443/",
+  "webApiListenPrefix": "https://+:60001/",
   "webAppRedirectListenPrefix": [
     "http://+:80/"
   ],
