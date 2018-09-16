@@ -21,3 +21,4 @@ Future releases are still being planned at this time. Wishlist items are many in
 * Better startup control / First Launch onboarding of users
 * An actual installer
 * Update to Framework 4.7 / Update a few of the built in modules
+* Via Discord / Patreon - Membership & ARc Points distribution. Automatic membership management via Patreon.
