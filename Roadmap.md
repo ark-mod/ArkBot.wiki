@@ -6,6 +6,7 @@ It is my goal to release at least once a month to keep pace with ARK development
 * Fix issues currently in logs folder - Unhandled exceptions. 
 * SteamID not working with !linksteam in discord
 * Logs limited to last 100 (really not helpful) ... increase to ~2k or something.
+* defaultConfig.json to be updated to new format
 
 Future releases are still being planned at this time. Wishlist items are many including:
 
