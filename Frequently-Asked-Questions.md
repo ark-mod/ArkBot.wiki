@@ -1,7 +1,7 @@
 ## Contents
 
 [General](#general)
-
+* [My arkbot.exe wont open, help?](#arkbot-wont-open)
 * [Are non-local servers supported?](#are-non-local-servers-supported)
 * [Are modded servers supported?](#are-modded-servers-supported)
 * [Do I need a web server?](#do-i-need-a-web-server)
@@ -18,11 +18,13 @@
 
 ## General
 
+#### ArkBot wont open
+
+Please make sure you have .NET 3.5 with service packs as well as .NET 4.7 or 4.8 installed.  If you are still having issues, please install the multi .NET pack found [here](https://www.itechtics.com/microsoft-visual-c-redistributable-versions-direct-download-links/)
+
 #### Are non-local servers supported?
 
-Some features may work, some will definitely not work.
-
-If you are able to sync savegames locally then the web-app should work. Rcon-commands should work. Server management commands however only work for server processes hosted locally on the same pc.
+No.  You need to be running ArkBot on your local machine running the game servers.
 
 #### Are modded servers supported?
 
