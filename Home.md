@@ -1,3 +1,4 @@
+## About the Project
 #### WHAT IS ARK BOT?
 
 This is an application developed by TseBring. He since left the project. We have taken the project over and are trying our best to maintain basic features to keep it working.
