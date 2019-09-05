@@ -5,6 +5,8 @@
 * [Are non-local servers supported?](#are-non-local-servers-supported)
 * [Are modded servers supported?](#are-modded-servers-supported)
 * [Do I need a web server?](#do-i-need-a-web-server)
+* [I don't like the port showing at the end of the url, can I mask it with iframes?](#can-i-use-iframes)
+* [I don't like the colors or background, can I change it?](#can-i-change-the-style)
 * [Can I reload the config without restarting the application?](#can-i-reload-the-config-without-restarting-the-application)
 
 [Companion App (Web App)](#companion-app-web-app)
@@ -33,6 +35,14 @@ Many mods will work just fine. Mods that override blueprints for status/inventor
 #### Do I need a web server?
 
 No. The Web App and Web API are self-hosted using OWIN. Self-hosting is currently the only supported mode.
+
+#### Can I use iframes?
+
+No.  You will break steam auth as steam detects it as a malicious attempt to hijack a users destination.  
+
+#### Can I change the style?
+
+Yes and no.  Style data (colors, background, etc) can be found in the WebApp folder in a file called styles.ae59495a46eb10dbb1ba.bundle.css.  You can NOT edit the layout of the core WebApp unfortunately at this time. 
 
 #### Can I reload the config without restarting the application?
 
