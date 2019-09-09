@@ -31,6 +31,20 @@ Hard coded map filename parameters from the game ARK: Survival Evolved.
 
 When called by ARKBOT it goes and reads the savegame files and provides it back to ARKBOT. The detection routines for mapnames are hardcoded here.
 
+#### WEB APP
+
+This is the website that arkbot.exe generates.
+
+#### WHAT THE WEB APP DOES
+
+Displays a website that allows for user interaction within a gui of all the data arkbot pulls together.
+
+#### HOW IT DOES IT
+
+Utilizes RESTful API for accessing exported ARK Server save data via HTTP in JSON- or XML-format.
+
+A SignalR hub push server update notifications to connected clients in real-time.  Javascript is written in angular with webpack.
+
 #### ARK: Survival Evolved - The Game
 
 This game is built by Studio Wildcard.
