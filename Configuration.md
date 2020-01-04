@@ -8,6 +8,7 @@
 
 * [Root](#root)
 * [Discord](#discord)
+* [Web App](#web-app)
 * [User roles settings](#user-roles-settings)
 * [Access control settings](#access-control-settings)
 * [SSL settings](#ssl-settings)
@@ -80,6 +81,15 @@ Discord is configured under `discord`.
 | Key | Description |
 |---|---|
 | `accessControl` | Per-feature role-based access control configuration. |
+
+### Web App
+
+Web App is configured under `webApp`.
+
+| Key | Description |
+|---|---|
+| `tribeLogLimit` | Limit for how many tribe logs are displayed in the Web App. |
+| `tribeLogColors` | Enable colored tribe log entries in the Web App. |
 
 ### User roles settings
 
