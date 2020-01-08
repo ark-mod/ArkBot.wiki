@@ -1,6 +1,7 @@
 ## Contents
 
 [General](#general)
+* [What maps are supported by ArkBot?](#arkbot-map-support)
 * [My arkbot.exe wont open, help?](#arkbot-wont-open)
 * [Are non-local servers supported?](#are-non-local-servers-supported)
 * [Are modded servers supported?](#are-modded-servers-supported)
@@ -19,6 +20,24 @@
 * [Who can issue admin/RCON commands?](#who-can-issue-adminrcon-commands)
 
 ## General
+
+#### ArkBot map support
+
+            TheIsland
+            TheCenter
+            ScorchedEarth_P
+            Aberration_P
+            Extinction
+            Valhalla
+            MortemTupiu
+            ShigoIslands
+            Ragnarok
+            TheVolcano
+            PGARK
+            CrystalIsles
+            Valguero_P
+
+This list will grow as we figure out the map location calculations for additional maps.  If you dont see your map listed above, IT WILL NOT WORK.
 
 #### ArkBot wont open
 
