@@ -12,6 +12,7 @@
 
 [Companion App (Web App)](#companion-app-web-app)
 
+* [What do the circle colors and size mean?](#what-do-the-circle-colors-and-size-mean)
 * [Why is the online list not 100% accurate?](#why-is-the-online-list-not-100-accurate)
 * [Is there a built-in taming calculator?](#is-there-a-built-in-taming-calculator)
 
@@ -68,6 +69,10 @@ Yes and no.  Style data (colors, background, etc) can be found in the WebApp fol
 Generally no. `accessControl` and `userRoles` can be reloaded using `Options` -> `Reload partial config`.
 
 ## Companion App (Web App)
+
+#### What do the circle colors and size mean?
+
+Red circles mean the structure data is older (more than 30 days) / a low value structure (like a campfire) and should be removed.  Pink circles are active tribes structure assets.  Size of the circle is retaliative to the area that particular tribe/players assets are placed.
 
 #### Is there a built-in taming calculator?
 
