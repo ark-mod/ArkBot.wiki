@@ -81,6 +81,15 @@ Discord is configured under `discord`.
 | Key | Description |
 |---|---|
 | `accessControl` | Per-feature role-based access control configuration. |
+| `discordBotEnabled` | This sets if the discord bot is enabled or disabled |
+| `botToken` | This is the access token you got from Discord's bot developer page |
+| `enabledChannels` | This is an Array with a list of the enabled channels for the bot, the name of the channel not the ID |
+| `infoTopicChannel` |  |
+| `announcementChannel` |  |
+| `memberRoleName` | This is the name (Not ID) of the role which members have on Discord |
+| `disableDeveloperFetchSaveData` |  |
+| `steamOpenIdRelyingServiceListenPrefix` |  |
+| `steamOpenIdRedirectUri` | This is the return URL to which steam openid will return the authenticated user back |
 
 ### Web App
 
