@@ -91,10 +91,6 @@ Discord is configured under `discord`.
 | `steamOpenIdRelyingServiceListenPrefix` |  |
 | `steamOpenIdRedirectUri` | This is the return URL to which steam openid will return the authenticated user back |
 
-channels is configured under `accessControl`.
-
-commands is configured under `accessControl`.
-
 ### Web App
 
 Web App is configured under `webApp`.
