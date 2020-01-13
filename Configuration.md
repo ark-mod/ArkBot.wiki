@@ -80,8 +80,14 @@ Discord is configured under `discord`.
 
 | Key | Description |
 |---|---|
-| `accessControl` | Per-feature role-based access control configuration. |
 | `discordBotEnabled` | This sets if the discord bot is enabled or disabled |
+| `accessControl` | This object contains `channels` and `commands` arrays which define access control to the bot from discord.
+
+The channels object contains two members: public and private, each one contains an array with a list of the Discord Role Names that have access to that channel (public channel or private channel).
+
+The Commands Object contains eleven members: admin, cloud, rcon, debug, commands, version, servers, linksteam, unlinksteam, whoami, disabled. Each member is an Array with a list of the Names of the Discord Roles that are allowed to use that command. You need to have the role name added on the Channels object before using it on the Commands object.
+
+The special rolename @everyone can be used to allow access to all users. |
 | `botToken` | This is the access token you got from Discord's bot developer page |
 | `enabledChannels` | This is an Array with a list of the enabled channels for the bot, the name of the channel not the ID |
 | `infoTopicChannel` |  |
@@ -90,6 +96,10 @@ Discord is configured under `discord`.
 | `disableDeveloperFetchSaveData` |  |
 | `steamOpenIdRelyingServiceListenPrefix` |  |
 | `steamOpenIdRedirectUri` | This is the return URL to which steam openid will return the authenticated user back |
+
+channels is configured under `accessControl`.
+
+commands is configured under `accessControl`.
 
 ### Web App
 
