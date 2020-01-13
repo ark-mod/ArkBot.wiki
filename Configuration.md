@@ -87,7 +87,8 @@ The channels object contains two members: public and private, each one contains 
 
 The Commands Object contains eleven members: admin, cloud, rcon, debug, commands, version, servers, linksteam, unlinksteam, whoami, disabled. Each member is an Array with a list of the Names of the Discord Roles that are allowed to use that command. You need to have the role name added on the Channels object before using it on the Commands object.
 
-The special rolename @everyone can be used to allow access to all users. |
+The special rolename @everyone can be used to allow access to all users.
+|
 | `botToken` | This is the access token you got from Discord's bot developer page |
 | `enabledChannels` | This is an Array with a list of the enabled channels for the bot, the name of the channel not the ID |
 | `infoTopicChannel` |  |
